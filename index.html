@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Dad's Steelers</title>
+<meta name="claude:search" content="A phone app made for Dad to follow the Pittsburgh Steelers. Shows a countdown to the next game, the chance of winning, playoff chances, AFC North standings, the full season schedule with scores, team and player stats, injuries, and steps to add it to an iPhone. Black and gold with a snowy Pittsburgh bridge and skyline picture. An NFL team tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Steelers">
+<meta name="theme-color" content="#ffb612">
+<meta property="og:title" content="Dad's Steelers">
+<meta property="og:description" content="Schedule, stats, injuries and odds">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--o:#ffb612;--on:#141414;--gold:#ffb612;--n:#141414;--bg:#fff;--ink:#141414;--soft:#5a574f;--line:#e2dfd7;--track:#35332e;--box:#c9c5ba;--nx:#fff2cf;--bar:#ffb612;--win:#ffb612}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--ink:#f6f4ef;--soft:#bdb9af;--line:#34322d;--track:#4b4842;--nx:#2c2616;--box:#4b4842}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--ink:#f6f4ef;--soft:#bdb9af;--line:#34322d;--track:#4b4842;--nx:#2c2616;--box:#4b4842}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,.big{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,10vw,52px)}h2{font-size:28px;margin-bottom:12px}
+p{margin:0}small,.s{font-size:14px;color:var(--soft)}
+.w{max-width:680px;margin:auto;padding:0 18px}
+section{padding:28px 0}section+section{border-top:1px solid var(--line)}
+#hero{background:var(--o);color:var(--on);position:relative;overflow:hidden}
+#hero .w{padding-top:26px;padding-bottom:max(170px,min(22.5vw,360px));position:relative;z-index:1}
+#hero p{font-weight:600}#hero svg{position:absolute;bottom:0;left:0;width:100%;height:max(180px,min(22.5vw,360px));display:block}
+#cd{display:flex;gap:22px;margin-top:16px}#cd b{display:block;font:800 44px/1 "Saira Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}#cd span{font-size:14px;font-weight:600}
+#cd.msg{font-size:20px;font-weight:700}
+.odds{display:flex;justify-content:space-between;align-items:end;gap:12px}.odds .big{font-size:68px}.odds div:last-child{text-align:right}.odds div:last-child .big{font-size:40px;color:var(--soft)}
+.split,.bar{display:block;height:14px;background:var(--track);border-radius:7px;overflow:hidden;margin:10px 0}.split i,.bar i{display:block;height:100%;background:var(--bar)}
+.bar{height:8px;margin:4px 0 0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row>b{font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}.meter{padding:9px 0}.meter .row{padding:0;border:0}
+.why{text-align:right;flex:0 1 50%}.us{font-weight:700}
+.g{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.g:last-child{border:0}
+.g .r{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-weight:700;border:2px solid var(--box)}.g .W{background:var(--win);border-color:var(--win);color:var(--on)}.g .L{color:var(--soft)}
+.g .sc{text-align:right;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}.g .sc small{display:block;font-weight:400}
+.next{background:var(--nx);margin:0 -10px;padding-inline:10px;border-radius:10px}
+.k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.k .big{font-size:46px}
+.pl{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.pl:last-child{border:0}.pl .big{flex:none;font-size:36px;text-align:right}.pl .big small{display:block;font:400 14px Saira,sans-serif}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--n);display:flex;justify-content:center;padding:6px}
+nav a{flex:1;max-width:220px;min-height:52px;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:700;border-radius:10px}nav a[aria-current]{background:var(--gold);color:#141414}
+summary{cursor:pointer;min-height:52px;display:grid;place-items:center;background:var(--o);color:var(--on);border-radius:10px;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}ol{font-size:18px;padding-left:26px}li{padding:6px 0}a:focus-visible{outline:3px solid #fff;outline-offset:-4px}summary:focus-visible{outline:3px solid #141414;outline-offset:-6px}footer a:focus-visible{outline-color:currentColor;outline-offset:2px}
+main>div[hidden]{display:none}.top{background:var(--o);color:var(--on);padding:26px 0}.top p{font-weight:600}
+footer{padding:22px 0;border-top:1px solid var(--line)}footer a{color:inherit}
+nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media(display-mode:standalone){section:has(>details){display:none}}
+</style></head><body>
+<main>
+<div id="today">
+ <div id="hero"><div class="w"><p id="hi"></p><h1 id="vs"></h1><p id="when"></p><div id="cd"></div></div>
+ <svg viewBox="0 0 800 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <path d="M0 180V96L70 74 150 92 230 66 320 88 400 72 480 90 570 64 660 86 740 70 800 88V180Z" fill="#d98f00"/><path d="M0 180V104H46V180ZM50 180V84H90V180ZM94 180V112H144V180ZM148 180V70H182V180ZM186 180V96H230V180ZM234 180V60H272V180ZM276 180V88H320V180ZM324 180V50H354V180ZM358 180V78H404V180ZM408 180V96H440V180ZM444 180V66H484V180ZM488 180V38H524V180ZM528 180V82H572V180ZM576 180V100H616V180ZM620 180V62H656V180ZM660 180V90H708V180ZM712 180V74H750V180ZM754 180V98H800V180ZM488 38 492 24 496 38ZM502 38 506 14 510 38ZM516 38 520 24 524 38ZM324 50 354 36V50Z" fill="#141414"/><path d="M0 134H800V180H0Z" fill="#141414"/><path d="M-2 104h50v4h-50ZM48 84h44v4h-44ZM92 112h54v4h-54ZM146 70h38v4h-38ZM184 96h48v4h-48ZM232 60h42v4h-42ZM274 88h48v4h-48ZM356 78h50v4h-50ZM406 96h36v4h-36ZM442 66h44v4h-44ZM526 82h48v4h-48ZM574 100h44v4h-44ZM618 62h40v4h-40ZM658 90h52v4h-52ZM710 74h42v4h-42ZM752 98h50v4h-50Z" fill="#fff"/><path d="M8 116h5v7h-5ZM20 116h5v7h-5ZM32 116h5v7h-5ZM58 96h5v7h-5ZM58 111h5v7h-5ZM58 126h5v7h-5ZM102 124h5v7h-5ZM126 124h5v7h-5ZM156 82h5v7h-5ZM156 97h5v7h-5ZM156 112h5v7h-5ZM168 127h5v7h-5ZM194 108h5v7h-5ZM218 123h5v7h-5ZM242 117h5v7h-5ZM254 87h5v7h-5ZM284 115h5v7h-5ZM332 77h5v7h-5ZM332 122h5v7h-5ZM344 62h5v7h-5ZM344 92h5v7h-5ZM344 107h5v7h-5ZM366 90h5v7h-5ZM378 90h5v7h-5ZM378 120h5v7h-5ZM390 90h5v7h-5ZM390 105h5v7h-5ZM416 108h5v7h-5ZM416 123h5v7h-5ZM428 123h5v7h-5ZM452 108h5v7h-5ZM452 123h5v7h-5ZM464 78h5v7h-5ZM464 123h5v7h-5ZM496 50h5v7h-5ZM496 65h5v7h-5ZM496 95h5v7h-5ZM508 95h5v7h-5ZM508 110h5v7h-5ZM536 109h5v7h-5ZM548 124h5v7h-5ZM560 94h5v7h-5ZM560 124h5v7h-5ZM584 112h5v7h-5ZM596 112h5v7h-5ZM596 127h5v7h-5ZM628 74h5v7h-5ZM628 89h5v7h-5ZM628 119h5v7h-5ZM640 74h5v7h-5ZM640 89h5v7h-5ZM668 102h5v7h-5ZM668 117h5v7h-5ZM680 102h5v7h-5ZM680 117h5v7h-5ZM692 117h5v7h-5ZM720 86h5v7h-5ZM720 116h5v7h-5ZM732 101h5v7h-5ZM762 125h5v7h-5ZM786 110h5v7h-5ZM786 125h5v7h-5Z" fill="#ffd978"/>
+ <g fill="none" stroke="#141414" stroke-width="10"><path d="M83 172V70M97 172V70M83 84H97M83 104H97M283 172V70M297 172V70M283 84H297M283 104H297M503 172V70M517 172V70M503 84H517M503 104H517M703 172V70M717 172V70M703 84H717M703 104H717M0 134H800"/><path d="M-60 128Q20 128 90 72M90 72Q190.0 172 290 72M290 72Q400.0 172 510 72M510 72Q610.0 172 710 72M710 72Q780 128 860 128" stroke-width="8"/></g>
+ <g fill="none" stroke="#ffb612"><path d="M110 90V134M130 104V134M150 114V134M170 120V134M190 122V134M210 120V134M230 114V134M250 104V134M270 90V134M310 89V134M330 102V134M350 112V134M370 118V134M390 122V134M410 122V134M430 118V134M450 112V134M470 102V134M490 89V134M530 90V134M550 104V134M570 114V134M590 120V134M610 122V134M630 120V134M650 114V134M670 104V134M690 90V134" stroke-width="1.5"/><path d="M-60 128Q20 128 90 72M90 72Q190.0 172 290 72M290 72Q400.0 172 510 72M510 72Q610.0 172 710 72M710 72Q780 128 860 128" stroke-width="4"/><path d="M83 172V70M97 172V70M83 84H97M83 104H97M283 172V70M297 172V70M283 84H297M283 104H297M503 172V70M517 172V70M503 84H517M503 104H517M703 172V70M717 172V70M703 84H717M703 104H717" stroke-width="5"/><path d="M0 134H800" stroke-width="7"/></g>
+ <path d="M0 160C160 128 280 168 430 150S690 138 800 156V180H0Z" fill="var(--bg)"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M400 152V124M366 124H434M366 124V66M434 124V66"/></g></svg></div>
+ <div class="w"><section><h2>Chance of winning</h2><div id="odds"></div></section>
+ <section><h2>Playoff chances</h2><div id="po"></div></section>
+ <section><h2>AFC North</h2><div id="st"></div></section>
+ <section><details><summary>Put this on your iPhone screen</summary><ol><li>Open this page in Safari.</li><li>Tap the three dots at the bottom, then Share. On some iPhones, just tap the square with the arrow.</li><li>Scroll down and tap Add to Home Screen.</li><li>Tap Add. Done!</li></ol></details></section></div>
+</div>
+<div id="schedule" hidden><div class="top"><div class="w"><h1 id="rec"></h1><p id="recs"></p></div></div><div class="w"><section><h2>Coming up</h2><div id="soon"></div></section><section><h2>Results</h2><div id="games"></div></section></div></div>
+<div id="stats" hidden><div class="top"><div class="w"><h1>Season stats</h1><p id="thru"></p></div></div>
+ <div class="w"><section><h2>Team</h2><div class="k" id="team"></div></section><section><h2>Offense leaders</h2><div id="off"></div></section><section><h2>Defense and kicking</h2><div id="def"></div></section></div></div>
+<div id="injuries" hidden><div class="top"><div class="w"><h1>Who's out</h1><p id="iw"></p></div></div>
+ <div class="w"><section><h2 id="oh"></h2><div id="io"></div></section><section id="ms"><h2>Might not play</h2><div id="im"></div></section><section id="ts"><h2 id="th"></h2><div id="it"></div></section><section><h2>Out long term</h2><div id="il"></div></section></div></div>
+</main>
+<footer><div class="w s"><p id="upd"></p><p>Sources: <span id="src"></span>. Game times are in your phone's time zone. An unofficial fan app, made just for Dad.</p></div></footer>
+<nav aria-label="Pages"><a href="#today">Today</a><a href="#schedule">Schedule</a><a href="#stats">Stats</a><a href="#injuries">Injuries</a></nav>
+<script type="application/json" id="data">
+{"updated":"2026-12-26T00:34:00Z",
+"through":"Through Week 15",
+"games":[
+{"w":1,"d":"2026-09-13","o":"Falcons","h":1,"s":[20,13]},
+{"w":2,"d":"2026-09-20","o":"Patriots","h":0,"s":[3,20]},
+{"w":3,"d":"2026-09-27","o":"Bengals","h":1,"s":[30,27]},
+{"w":4,"d":"2026-10-01","o":"Browns","h":0,"s":[24,27]},
+{"w":5,"d":"2026-10-11","o":"Colts","h":1,"s":[34,22]},
+{"w":6,"d":"2026-10-18","o":"Buccaneers","h":0,"s":[26,19],"ot":1},
+{"w":7,"d":"2026-10-25","o":"Saints","h":0,"s":[16,10],"n":"Paris"},
+{"w":8,"d":"2026-11-01","o":"Browns","h":1,"s":[27,6]},
+{"w":9,"bye":1},
+{"w":10,"d":"2026-11-15","o":"Bengals","h":0,"s":[18,38]},
+{"w":11,"d":"2026-11-22","o":"Eagles","h":0,"s":[16,19]},
+{"w":12,"d":"2026-11-27","o":"Broncos","h":1,"s":[27,5]},
+{"w":13,"d":"2026-12-06","o":"Texans","h":1,"s":[13,10]},
+{"w":14,"d":"2026-12-14","o":"Jaguars","h":0,"s":[9,27]},
+{"w":15,"d":"2026-12-20","o":"Ravens","h":1,"s":[13,13],"ot":1},
+{"w":16,"d":"2026-12-27","t":"2026-12-27T18:00:00Z","tv":"FOX","o":"Panthers","h":1,"p":52,"line":{"us":126,"them":-149,"note":"Panthers favored by 3"}},
+{"w":17,"d":"2027-01-03","t":"2027-01-03T18:00:00Z","tv":"CBS","o":"Titans","h":0,"p":65},
+{"w":18,"d":"2027-01-10","o":"Ravens","h":0,"p":57}],
+"playoffs":[
+["Make the playoffs",83,"83%"],
+["Win the AFC North",22,"22%"],
+["Win the Super Bowl",2,"2%"]],
+"playoffsNote":"From PlayoffPicture.org's computer model, December 25. NFL.com's own model has the Steelers at 96% to make the playoffs if they beat the Panthers, and 76% if they lose.",
+"north":[
+["Bengals","9-5"],
+["Steelers","8-5-1"],
+["Browns","8-6"],
+["Ravens","4-9-1"]],
+"team":[
+["19.7","Points scored a game","26th in the NFL"],
+["18.3","Points allowed a game","5th in the NFL"],
+["4,249","Yards gained","26th in the NFL"],
+["4,173","Yards allowed","5th in the NFL"]],
+"offense":[
+["Mason Rudolph","Passing","870","yards","2 touchdowns, 2 interceptions before his injury"],
+["Aaron Rodgers","Passing","2,241","yards","16 touchdowns, 6 interceptions before his release in November"],
+["Jaylen Warren","Rushing","917","yards","2 touchdowns, 4.6 a carry"],
+["DK Metcalf","Receiving","687","yards","52 catches, 3 touchdowns"],
+["Germie Bernard","Receiving","461","yards","49 catches, 1 touchdown"],
+["Pat Freiermuth","Receiving","432","yards","46 catches, 6 touchdowns"]],
+"defense":[
+["T.J. Watt","Pass rush","11.5","sacks","1 forced fumble"],
+["Alex Highsmith","Pass rush","5.5","sacks","2 forced fumbles"],
+["Payton Wilson","Tackling","129","tackles","Most on the team"],
+["Jaquan Brisker","Coverage","2","interceptions","88 tackles"],
+["Chris Boswell","Kicking","29/34","field goals","6 of 9 from 50+ yards"]],
+"injuries":{"game":"Panthers","asOf":"Week 16, Friday, December 25","out":[["Mason Rudolph","Quarterback","Hamstring injury. Will Howard starts"],["Sean Murphy-Bunting","Cornerback","Quad injury"],["Mason McCormick","Offensive line","Ankle injury, back at practice"],["Donte Kent","Cornerback","Knee injury, back at practice"]],"maybe":[["Chris Boswell","Kicker, questionable","Back injury"],["Nick Herbig","Linebacker, questionable","Rib injury"],["Pat Freiermuth","Tight end, questionable","Knee and hamstring injuries"]],"maybeNote":"Questionable could go either way. The final list comes out about 90 minutes before the game.","them":[["Patrick Jones II","Linebacker, out","Ankle injury"],["Darren Waller","Tight end, doubtful","Knee injury"],["Jalen Coker","Receiver, questionable","Quad injury"],["Jaycee Horn","Cornerback, questionable","Quad injury"],["Ikem Ekwonu","Offensive line, questionable","Knee injury"]],"long":[["Keeanu Benton","Defensive line","Leg injury, could return in the playoffs"],["Travis Homer","Running back","Ankle injury, could return in the playoffs"],["Derrick Harmon","Defensive line","Foot injury"],["Sebastian Joseph-Day","Defensive line","Triceps injury"],["Ben Skowronek","Receiver","Calf injury"],["Jack Driscoll","Offensive line","Ankle injury"],["DeShon Elliott","Safety","Knee injury, out for the season"],["Logan Lee","Defensive line","Out for the season"]]},
+"sources":[
+["Steelers stats","https://www.steelers.com/team/stats/2026/REG"],
+["Steelers roster","https://www.steelers.com/team/players-roster/"],
+["Pro Football Reference","https://www.pro-football-reference.com/teams/pit/2026.htm"],
+["Steelers Now","https://steelersnow.com/steelers-schedule/"],
+["Vegas Insider","https://www.vegasinsider.com/nfl/nfl-week-16-odds-2026/"],
+["PlayoffPicture.org","https://playoffpicture.org/nfl/teams/pittsburgh-steelers/"],
+["NFL.com","https://www.nfl.com/news/nfl-postseason-probabilities-how-week-16-can-impact-afc-nfc-playoff-pictures"],
+["Steelers Depot","https://steelersdepot.com/2026/12/steelers-week-16-friday-injury-report-four-ruled-out-three-others-questionable/"]]}
+</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
+const H=3600e3,day=d=>{const[y,m,n]=d.split('-');return new Date(y,m-1,n)};
+const f=(d,o)=>d.toLocaleString([],o),dt=d=>f(d,{weekday:'short',month:'short',day:'numeric'}),tm=d=>f(d,{hour:'numeric',minute:'2-digit'});
+const next=D.games.find(g=>!g.bye&&!g.s),done=D.games.filter(g=>g.s);
+const at=g=>g.t?new Date(g.t):null,when=g=>g.t?`${dt(at(g))}, ${tm(at(g))}`:`${dt(day(g.d))}, time to be announced`;
+const imp=n=>n<0?-n/(100-n):100/(n+100);
+const tick=()=>{const n=new Date();
+ $('hi').textContent=n<new Date(2027,0,1)?'Merry Christmas, Dad':'Hey Dad, next up';
+ if(!next)return;const c=$('cd'),t=at(next);if(!t){c.innerHTML='';return}
+ const l=t-n;c.className=l>0?'':'msg';
+ if(l<=0){c.textContent=l>-4*H?`Game time! Watch on ${next.tv}`:'Game over. Score coming in the next update.';return}
+ const m=Math.floor(l/6e4);c.innerHTML=[[Math.floor(m/1440),'days'],[Math.floor(m/60)%24,'hours'],[m%60,'minutes']].map(([v,u])=>`<div><b>${v}</b><span>${v==1?u.slice(0,-1):u}</span></div>`).join('')};
+if(next){$('vs').textContent=(next.h?'Steelers vs. ':'Steelers at ')+next.o;$('when').textContent=when(next)+(next.tv?' on '+next.tv:'');
+ const L=next.line,a=L&&imp(L.us),b=L&&imp(L.them),p=Math.round(L?100*a/(a+b):next.p),sg=n=>(n>0?'+':'')+n;
+ $('odds').innerHTML=p?`<div class="odds"><div><div class="big">${p}%</div>Steelers</div><div><div class="big">${100-p}%</div>${next.o}</div></div><div class="split"><i style="width:${p}%"></i></div><p class="s">${L?`Worked out from betting odds: Steelers ${sg(L.us)}, ${next.o} ${sg(L.them)}. ${L.note}.${next.p?` PlayoffPicture.org's computer model gives Pittsburgh ${next.p}%.`:''}`:"From PlayoffPicture.org's computer model."}</p>`:'<p>Odds for this game are not out yet.</p>';
+}else{$('vs').textContent='Steelers';$('odds').innerHTML='<p>No game on the schedule right now.</p>'}
+tick();setInterval(tick,15e3);
+$('po').innerHTML=D.playoffs.map(([n,v,t])=>`<div class="meter"><div class="row"><span>${n}</span><b>${t}</b></div><span class="bar"><i style="width:${v}%"></i></span></div>`).join('')+`<p class="s">${D.playoffsNote}</p>`;
+$('st').innerHTML=D.north.map(([n,r],i)=>`<div class="row ${n=='Steelers'?'us':''}"><span>${i+1}. ${n}</span><b>${r}</b></div>`).join('');
+const W=done.filter(g=>g.s[0]>g.s[1]).length,Ls=done.filter(g=>g.s[0]<g.s[1]).length,T=done.length-W-Ls;
+$('rec').textContent=`${W} wins, ${Ls} losses`+(T?`, ${T} tied`:'');
+const hm=done.filter(g=>g.h&&!g.n);$('recs').textContent=`${hm.filter(g=>g.s[0]>g.s[1]).length} of ${hm.length} won at home`;
+const pct=g=>{const L=g.line;if(!L)return g.p&&Math.round(g.p);const a=imp(L.us);return Math.round(100*a/(a+imp(L.them)))};
+const row=g=>{
+ const r=g.s?(g.s[0]>g.s[1]?'W':g.s[0]<g.s[1]?'L':'T'):'';
+ return`<div class="g ${g==next?'next':''}"><span class="r ${r}">${r||g.w}</span><span><b>${g.h?'vs.':'at'} ${g.o}</b><br><span class="s">${g.s?dt(day(g.d))+(g.n?', in '+g.n:''):when(g)}${!g.s&&g.tv?', '+g.tv:''}</span></span><span class="sc">${g.s?g.s.join('–')+(g.ot?' OT':''):pct(g)?pct(g)+'%':''}<small>${g.s||!pct(g)?'Week '+(g.w):'to win'}</small></span></div>`};
+$('soon').innerHTML=D.games.filter(g=>!g.s&&!g.bye).map(row).join('')||'<p>No games on the schedule right now.</p>';
+$('games').innerHTML=[...done].reverse().map(row).join('')+'<p class="s" style="padding-top:12px">The Steelers score is always first.</p>';
+$('thru').textContent=D.through;
+$('team').innerHTML=D.team.map(([v,l,n])=>`<div><div class="big">${v}</div><b>${l}</b><br><span class="s">${n}</span></div>`).join('');
+const pl=a=>a.map(([n,r,v,u,x])=>`<div class="pl"><div><b>${n}</b><br><span class="s">${r}. ${x}</span></div><div class="big">${v}<small>${u}</small></div></div>`).join('');
+$('off').innerHTML=pl(D.offense);$('def').innerHTML=pl(D.defense);
+$('upd').textContent='Last updated '+f(new Date(D.updated),{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})+'. Scores are not live.';
+$('src').innerHTML=D.sources.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ');
+const J=D.injuries,ls=a=>a.map(([n,q,x])=>`<div class="row"><span><b>${n}</b><br><span class="s">${q}</span></span><span class="why">${x}</span></div>`).join('')||'<p>Nobody right now.</p>';
+$('iw').textContent=J.asOf;$('oh').textContent='Steelers not playing vs. '+J.game;$('th').textContent=J.game+' injuries';
+$('io').innerHTML=ls(J.out);$('im').innerHTML=ls(J.maybe)+(J.maybe.length?`<p class="s">${J.maybeNote}</p>`:'');$('it').innerHTML=ls(J.them);$('il').innerHTML=ls(J.long);
+$('ms').hidden=!J.maybe.length;$('ts').hidden=!J.them.length;
+const V=['today','schedule','stats','injuries'],go=()=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'today';V.forEach(v=>$(v).hidden=v!=h);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+addEventListener('hashchange',go);go();
+}</script><script>{const t=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t>15*6e4)location.reload()})}</script></body></html>
