@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Dad's Steelers</title>
-<meta name="claude:search" content="A phone app made for Dad to follow the Pittsburgh Steelers. Shows a countdown to the next game, the chance of winning, playoff chances, AFC North standings, the full season schedule with scores, team and player stats, injuries, and steps to add it to an iPhone. Black and gold with a snowy Pittsburgh bridge and skyline picture. An NFL team tracker.">
+<meta name="claude:search" content="A phone app made for Dad to follow the Pittsburgh Steelers. Shows a countdown to the next game, the chance of winning, the playoff picture, AFC North standings, the full season schedule with scores, team and player stats, injuries, and steps to add it to an iPhone. Black and gold with a snowy Pittsburgh bridge and skyline picture. An NFL team tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -59,7 +59,7 @@ nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body{padding-bott
  <g fill="none" stroke="#ffb612"><path d="M110 90V134M130 104V134M150 114V134M170 120V134M190 122V134M210 120V134M230 114V134M250 104V134M270 90V134M310 89V134M330 102V134M350 112V134M370 118V134M390 122V134M410 122V134M430 118V134M450 112V134M470 102V134M490 89V134M530 90V134M550 104V134M570 114V134M590 120V134M610 122V134M630 120V134M650 114V134M670 104V134M690 90V134" stroke-width="1.5"/><path d="M-60 128Q20 128 90 72M90 72Q190.0 172 290 72M290 72Q400.0 172 510 72M510 72Q610.0 172 710 72M710 72Q780 128 860 128" stroke-width="4"/><path d="M83 172V70M97 172V70M83 84H97M83 104H97M283 172V70M297 172V70M283 84H297M283 104H297M503 172V70M517 172V70M503 84H517M503 104H517M703 172V70M717 172V70M703 84H717M703 104H717" stroke-width="5"/><path d="M0 134H800" stroke-width="7"/></g>
  <path d="M0 160C160 128 280 168 430 150S690 138 800 156V180H0Z" fill="var(--bg)"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M400 152V124M366 124H434M366 124V66M434 124V66"/></g></svg></div>
  <div class="w"><section><h2>Chance of winning</h2><div id="odds"></div></section>
- <section><h2>Playoff chances</h2><div id="po"></div></section>
+ <section><h2>Playoff picture</h2><div id="po"></div></section>
  <section><h2>AFC North</h2><div id="st"></div></section>
  <section><details><summary>Put this on your iPhone screen</summary><ol><li>Open this page in Safari.</li><li>Tap the three dots at the bottom, then Share. On some iPhones, just tap the square with the arrow.</li><li>Scroll down and tap Add to Home Screen.</li><li>Tap Add. Done!</li></ol></details></section></div>
 </div>
@@ -67,12 +67,12 @@ nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body{padding-bott
 <div id="stats" hidden><div class="top"><div class="w"><h1>Season stats</h1><p id="thru"></p></div></div>
  <div class="w"><section><h2>Team</h2><div class="k" id="team"></div></section><section><h2>Offense leaders</h2><div id="off"></div></section><section><h2>Defense and kicking</h2><div id="def"></div></section></div></div>
 <div id="injuries" hidden><div class="top"><div class="w"><h1>Who's out</h1><p id="iw"></p></div></div>
- <div class="w"><section><h2 id="oh"></h2><div id="io"></div></section><section id="ms"><h2>Might not play</h2><div id="im"></div></section><section id="ts"><h2 id="th"></h2><div id="it"></div></section><section><h2>Out long term</h2><div id="il"></div></section></div></div>
+ <div class="w"><section><h2 id="oh"></h2><div id="io"></div></section><section id="ms"><h2>Questionable for Pittsburgh</h2><div id="im"></div></section><section id="ts"><h2 id="th"></h2><div id="it"></div></section><section><h2>Other Steelers on injured reserve</h2><div id="il"></div></section></div></div>
 </main>
 <footer><div class="w s"><p id="upd"></p><p>Sources: <span id="src"></span>. Game times are in your phone's time zone. An unofficial fan app, made just for Dad.</p></div></footer>
 <nav aria-label="Pages"><a href="#today">Today</a><a href="#schedule">Schedule</a><a href="#stats">Stats</a><a href="#injuries">Injuries</a></nav>
 <script type="application/json" id="data">
-{"updated":"2026-12-31T10:03:00Z",
+{"updated":"2027-01-02T17:15:00Z",
 "through":"Through Week 16",
 "games":[
 {"w":1,"d":"2026-09-13","o":"Falcons","h":1,"s":[20,13]},
@@ -91,18 +91,16 @@ nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body{padding-bott
 {"w":14,"d":"2026-12-14","o":"Jaguars","h":0,"s":[9,27]},
 {"w":15,"d":"2026-12-20","o":"Ravens","h":1,"s":[13,13],"ot":1},
 {"w":16,"d":"2026-12-27","o":"Panthers","h":1,"s":[6,16]},
-{"w":17,"d":"2027-01-03","t":"2027-01-03T18:00:00Z","tv":"CBS","o":"Titans","h":0,"p":64,"line":{"us":-134,"them":113,"note":"Steelers favored by 2.5"}},
-{"w":18,"d":"2027-01-10","o":"Ravens","h":0,"p":55}],
-"playoffs":[
-["Make the playoffs",85,"85%"],
-["Win the AFC North",3,"3%"],
-["Win the Super Bowl",1,"1%"]],
-"playoffsNote":"From PlayoffPicture.org's computer model, December 31. The Steelers clinch a playoff spot this week if they beat the Titans and either the Browns or the Patriots lose.",
+{"w":17,"oddsAsOf":"Dec 31","d":"2027-01-03","t":"2027-01-03T18:00:00Z","tv":"CBS","o":"Titans","h":0,"p":64,"line":{"us":-134,"them":113,"note":"Steelers favored by 2.5"}},
+{"w":18,"o":"Ravens","h":0}],
+"playoffs":[],
+"playoffsNote":"Pittsburgh clinches a wild card this week with a win over Tennessee and a loss by either Cleveland or New England.",
+"divisionNote":"Cincinnati clinched the AFC North with a 37–30 overtime win over Baltimore.",
 "north":[
-["Bengals","10-5"],
+["Bengals","11-5"],
 ["Steelers","8-6-1"],
 ["Browns","8-7"],
-["Ravens","5-9-1"]],
+["Ravens","5-10-1"]],
 "team":[
 ["18.8","Points scored a game","27th in the NFL"],
 ["18.1","Points allowed a game","5th in the NFL"],
@@ -122,25 +120,35 @@ nav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}body{padding-bott
 ["Payton Wilson","Tackling","140","tackles","Most on the team"],
 ["Jaquan Brisker","Coverage","2","interceptions","98 tackles"],
 ["Chris Boswell","Kicking","29/35","field goals","6 of 9 from 50+ yards"]],
-"injuries":{"game":"Titans","asOf":"Week 17, Wednesday, December 30","out":[["Mason Rudolph","Quarterback","Hamstring injury. Drew Allar starts"]],"maybe":[["Jamel Dean","Cornerback, did not practice","Quad injury"],["Chris Boswell","Kicker, did not practice","Sick"],["Pat Freiermuth","Tight end, limited practice","Hamstring and knee injuries"],["Mason McCormick","Offensive line, limited practice","Ankle injury, still on injured reserve"],["Nick Herbig","Linebacker, limited practice","Rib injury"],["Robert Tonyan","Tight end, limited practice","Hip injury"],["Donte Kent","Cornerback, full practice","Knee injury, not back on the roster yet"]],"maybeNote":"From Wednesday's practice report. The Steelers say who is out or questionable on Friday.","them":[["Carnell Tate","Receiver, did not practice","Ankle injury"],["Cor'Dale Flott","Cornerback, did not practice","Concussion"],["Solomon Thomas","Defensive line, did not practice","Knee injury"],["John Franklin-Myers","Defensive line, limited practice","Back injury"],["Truman Jones","Defensive line, limited practice","Hamstring injury"],["Kevin Winston Jr.","Safety, limited practice","Hamstring injury"],["Tommy Townsend","Punter, limited practice","Knee and Achilles injuries"],["Alontae Taylor","Cornerback, injured reserve","Concussion"]],"long":[["Sean Murphy-Bunting","Cornerback","Quad injury"],["Keeanu Benton","Defensive line","Leg injury, could return in the playoffs"],["Travis Homer","Running back","Ankle injury, could return in the playoffs"],["Derrick Harmon","Defensive line","Foot injury"],["Sebastian Joseph-Day","Defensive line","Triceps injury"],["Ben Skowronek","Receiver","Calf injury"],["Jack Driscoll","Offensive line","Ankle injury"],["DeShon Elliott","Safety","Knee injury, out for the season"],["Logan Lee","Defensive line","Out for the season"]]},
+"injuries":{
+"game":"Titans",
+"asOf":"Week 17 • Friday, January 1",
+"out":[["Mason Rudolph","Quarterback","Hamstring. Drew Allar starts."]],
+"maybe":[["Jamel Dean","Cornerback","Quad"],["Mason McCormick","Guard","Ankle. Still on injured reserve."]],
+"maybeNote":"Dean and McCormick practiced fully Friday. McCormick needs to be activated to play. Chris Boswell also practiced fully and had no game designation.",
+"them":[["Carnell Tate","Receiver","Out • Ankle"],["Cor'Dale Flott","Cornerback","Out • Concussion"],["Truman Jones","Defensive end","Questionable • Hamstring"],["Solomon Thomas","Defensive tackle","Questionable • Knee"],["Tommy Townsend","Punter","Questionable • Left knee and right Achilles"],["James Williams Sr.","Linebacker","Questionable • Groin"],["Kevin Winston Jr.","Safety","Questionable • Hamstring"]],
+"themNote":"Townsend and Williams are in their 21-day return windows.",
+"long":[["Sean Murphy-Bunting","Cornerback","Quad injury"],["Keeanu Benton","Defensive line","Leg injury, could return in the playoffs"],["Travis Homer","Running back","Ankle injury, could return in the playoffs"],["Derrick Harmon","Defensive line","Foot injury"],["Sebastian Joseph-Day","Defensive line","Triceps injury"],["Ben Skowronek","Receiver","Calf injury"],["Jack Driscoll","Offensive line","Ankle injury"],["DeShon Elliott","Safety","Knee injury, out for the season"],["Logan Lee","Defensive line","Out for the season"]]},
 "sources":[
 ["Steelers stats","https://www.steelers.com/team/stats/2026/REG"],
 ["Steelers roster","https://www.steelers.com/team/players-roster/"],
+["Steelers schedule","https://www.steelers.com/schedule/"],
+["NFL standings","https://www.nfl.com/standings/division/2026/REG"],
+["Wild-card scenarios","https://media.nfl.com/football-information/2026/playoff-scenarios/week-17-playoff-scenarios"],
+["Bengals–Ravens recap","https://www.baltimoreravens.com/news/game-recap-ravens-fall-to-bengals-new-years-eve-week-17"],
+["Steelers injury report","https://www.steelers.com/news/week-17-injury-report-titans"],
+["Titans injury report","https://www.tennesseetitans.com/news/week-17-injury-report-titans-vs-steelers"],
+["Drew Allar’s first start","https://www.steelers.com/news/matt-s-stats-week-17-at-titans"],
 ["Pro Football Reference","https://www.pro-football-reference.com/teams/pit/2026.htm"],
-["Steelers Now","https://steelersnow.com/steelers-schedule/"],
 ["PlayoffPicture.org","https://playoffpicture.org/nfl/teams/pittsburgh-steelers/"],
-["CBS Sports","https://www.cbssports.com/nfl/news/mike-mccarthy-names-drew-allar-starting-qb-after-disaster-vs-panthers/"],
-["Vegas Insider","https://www.vegasinsider.com/nfl/nfl-week-17-odds-2026/"],
-["SportsNet Pittsburgh","https://sportsnetpittsburgh.com/pittsburgh-steelers/news/steelers-playoff-scenarios-how-pittsburgh-clinch-postseason-berth-week-17/18febe68616f97e1c095c46d"],
-["Steelers injury report","https://steelersdepot.com/2026/12/steelers-week-17-wednesday-injury-report-seven-players-fail-to-practice/"],
-["Titans injury report","https://steelersdepot.com/2026/12/titans-week-17-wednesday-injury-report-carnell-tate-among-three-dnps-five-others-limited/"]]}
+["Vegas Insider","https://www.vegasinsider.com/nfl/nfl-week-17-odds-2026/"]]}
 </script>
 <script>{
 const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i);
 const H=3600e3,day=d=>{const[y,m,n]=d.split('-');return new Date(y,m-1,n)};
 const f=(d,o)=>d.toLocaleString([],o),dt=d=>f(d,{weekday:'short',month:'short',day:'numeric'}),tm=d=>f(d,{hour:'numeric',minute:'2-digit'});
 const next=D.games.find(g=>!g.bye&&!g.s),done=D.games.filter(g=>g.s);
-const at=g=>g.t?new Date(g.t):null,when=g=>g.t?`${dt(at(g))}, ${tm(at(g))}`:`${dt(day(g.d))}, time to be announced`;
+const at=g=>g.t?new Date(g.t):null,when=g=>g.t?`${dt(at(g))}, ${tm(at(g))}`:g.d?`${dt(day(g.d))}, time to be announced`:"Date and time to be announced";
 const imp=n=>n<0?-n/(100-n):100/(n+100);
 const tick=()=>{const n=new Date();
  $('hi').textContent=n<new Date(2027,0,1)?'Merry Christmas, Dad':'Hey Dad, next up';
@@ -150,18 +158,18 @@ const tick=()=>{const n=new Date();
  const m=Math.floor(l/6e4);c.innerHTML=[[Math.floor(m/1440),'days'],[Math.floor(m/60)%24,'hours'],[m%60,'minutes']].map(([v,u])=>`<div><b>${v}</b><span>${v==1?u.slice(0,-1):u}</span></div>`).join('')};
 if(next){$('vs').textContent=(next.h?'Steelers vs. ':'Steelers at ')+next.o;$('when').textContent=when(next)+(next.tv?' on '+next.tv:'');
  const L=next.line,a=L&&imp(L.us),b=L&&imp(L.them),p=Math.round(L?100*a/(a+b):next.p),sg=n=>(n>0?'+':'')+n;
- $('odds').innerHTML=p?`<div class="odds"><div><div class="big">${p}%</div>Steelers</div><div><div class="big">${100-p}%</div>${next.o}</div></div><div class="split"><i style="width:${p}%"></i></div><p class="s">${L?`Worked out from betting odds: Steelers ${sg(L.us)}, ${next.o} ${sg(L.them)}. ${L.note}.${next.p?` PlayoffPicture.org's computer model gives Pittsburgh ${next.p}%.`:''}`:"From PlayoffPicture.org's computer model."}</p>`:'<p>Odds for this game are not out yet.</p>';
+ $('odds').innerHTML=p?`<div class="odds"><div><div class="big">${p}%</div>Steelers</div><div><div class="big">${100-p}%</div>${next.o}</div></div><div class="split"><i style="width:${p}%"></i></div><p class="s">${L?`${next.oddsAsOf?next.oddsAsOf+' odds snapshot: ':'Betting odds: '}Steelers ${sg(L.us)}, ${next.o} ${sg(L.them)}. ${L.note}.${next.p?` PlayoffPicture.org's computer model gave Pittsburgh ${next.p}%.`:''}`:"From PlayoffPicture.org's computer model."}</p>`:'<p>No win estimate listed for this game.</p>';
 }else{$('vs').textContent='Steelers';$('odds').innerHTML='<p>No game on the schedule right now.</p>'}
 tick();setInterval(tick,15e3);
-$('po').innerHTML=D.playoffs.map(([n,v,t])=>`<div class="meter"><div class="row"><span>${n}</span><b>${t}</b></div><span class="bar"><i style="width:${v}%"></i></span></div>`).join('')+`<p class="s">${D.playoffsNote}</p>`;
-$('st').innerHTML=D.north.map(([n,r],i)=>`<div class="row ${n=='Steelers'?'us':''}"><span>${i+1}. ${n}</span><b>${r}</b></div>`).join('');
+$('po').innerHTML=D.playoffs.map(([n,v,t])=>`<div class="meter"><div class="row"><span>${n}</span><b>${t}</b></div><span class="bar"><i style="width:${v}%"></i></span></div>`).join('')+`<p>${D.playoffsNote}</p>`;
+$('st').innerHTML=D.north.map(([n,r],i)=>`<div class="row ${n=='Steelers'?'us':''}"><span>${i+1}. ${n}</span><b>${r}</b></div>`).join('')+(D.divisionNote?`<p class="s" style="padding-top:10px">${D.divisionNote}</p>`:'');
 const W=done.filter(g=>g.s[0]>g.s[1]).length,Ls=done.filter(g=>g.s[0]<g.s[1]).length,T=done.length-W-Ls;
 $('rec').textContent=`${W} wins, ${Ls} losses`+(T?`, ${T} tied`:'');
 const hm=done.filter(g=>g.h&&!g.n);$('recs').textContent=`${hm.filter(g=>g.s[0]>g.s[1]).length} of ${hm.length} won at home`;
 const pct=g=>{const L=g.line;if(!L)return g.p&&Math.round(g.p);const a=imp(L.us);return Math.round(100*a/(a+imp(L.them)))};
 const row=g=>{
  const r=g.s?(g.s[0]>g.s[1]?'W':g.s[0]<g.s[1]?'L':'T'):'';
- return`<div class="g ${g==next?'next':''}"><span class="r ${r}">${r||g.w}</span><span><b>${g.h?'vs.':'at'} ${g.o}</b><br><span class="s">${g.s?dt(day(g.d))+(g.n?', in '+g.n:''):when(g)}${!g.s&&g.tv?', '+g.tv:''}</span></span><span class="sc">${g.s?g.s.join('–')+(g.ot?' OT':''):pct(g)?pct(g)+'%':''}<small>${g.s||!pct(g)?'Week '+(g.w):'to win'}</small></span></div>`};
+ return`<div class="g ${g==next?'next':''}"><span class="r ${r}">${r||g.w}</span><span><b>${g.h?'vs.':'at'} ${g.o}</b><br><span class="s">${g.s?dt(day(g.d))+(g.n?', in '+g.n:''):when(g)}${!g.s&&g.tv?', '+g.tv:''}</span></span><span class="sc">${g.s?g.s.join('–')+(g.ot?' OT':''):pct(g)?pct(g)+'%':''}<small>${g.s||!pct(g)?'Week '+(g.w):g.oddsAsOf?'as of '+g.oddsAsOf:'to win'}</small></span></div>`};
 $('soon').innerHTML=D.games.filter(g=>!g.s&&!g.bye).map(row).join('')||'<p>No games on the schedule right now.</p>';
 $('games').innerHTML=[...done].reverse().map(row).join('')+'<p class="s" style="padding-top:12px">The Steelers score is always first.</p>';
 $('thru').textContent=D.through;
@@ -172,7 +180,7 @@ $('upd').textContent='Last updated '+f(new Date(D.updated),{weekday:'long',month
 $('src').innerHTML=D.sources.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ');
 const J=D.injuries,ls=a=>a.map(([n,q,x])=>`<div class="row"><span><b>${n}</b><br><span class="s">${q}</span></span><span class="why">${x}</span></div>`).join('')||'<p>Nobody right now.</p>';
 $('iw').textContent=J.asOf;$('oh').textContent='Steelers not playing vs. '+J.game;$('th').textContent=J.game+' injuries';
-$('io').innerHTML=ls(J.out);$('im').innerHTML=ls(J.maybe)+(J.maybe.length?`<p class="s">${J.maybeNote}</p>`:'');$('it').innerHTML=ls(J.them);$('il').innerHTML=ls(J.long);
+$('io').innerHTML=ls(J.out);$('im').innerHTML=ls(J.maybe)+(J.maybe.length?`<p class="s">${J.maybeNote}</p>`:'');$('it').innerHTML=ls(J.them)+(J.themNote?`<p class="s">${J.themNote}</p>`:'');$('il').innerHTML=ls(J.long);
 $('ms').hidden=!J.maybe.length;$('ts').hidden=!J.them.length;
 const V=['today','schedule','stats','injuries'],go=()=>{const h=V.includes(location.hash.slice(1))?location.hash.slice(1):'today';V.forEach(v=>$(v).hidden=v!=h);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',go);go();
